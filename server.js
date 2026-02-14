@@ -22,7 +22,7 @@ app.use(session({
 
 // Only two users
 const users = {
-  'Nana<33': 'MyPrettyGirl<3',
+  'Hiya<33': 'MyPrettyGirl<3',
   'admin': 'lovemaster'
 };
 
@@ -51,9 +51,9 @@ app.get('/logout', (req, res) => {
 
 // Message submission
 app.post('/message', (req, res) => {
-  if (req.session.user === 'Nana<33') {
+  if (req.session.user === 'Hiya<33') {
     const newMessage = {
-      user: 'Nana<33',
+      user: 'Hiya<33',
       text: req.body.message,
       time: new Date().toISOString()
     };
@@ -61,14 +61,14 @@ app.post('/message', (req, res) => {
     fs.writeFileSync('messages.json', JSON.stringify(messages));
     res.redirect('/');
   } else {
-    res.send('Only Nana<33 can send messages 💌');
+    res.send('Only Hiya<33 can send messages 💌');
   }
 });
 
 // Message viewing
 app.get('/messages', (req, res) => {
-  if (req.session.user === 'Nana<33') {
-    const visibleMessages = messages.filter(m => m.user !== 'Nana<33');
+  if (req.session.user === 'Hiya<33') {
+    const visibleMessages = messages.filter(m => m.user !== 'Hiya<33');
     res.json(visibleMessages);
   } else if (req.session.user === 'admin') {
     res.json(messages);
